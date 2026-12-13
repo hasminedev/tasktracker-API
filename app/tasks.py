@@ -4,8 +4,16 @@ from itertools import count
 from flask import Blueprint, jsonify, request, abort
 
 bp = Blueprint("tasks", __name__, url_prefix="/tasks")
+
 _tasks: dict[int, dict] = {}
 _ids = count(1)
+
+
+def reset_store() -> None:
+    """Empty the store and restart ids (used by the test suite)."""
+    global _ids
+    _tasks.clear()
+    _ids = count(1)
 
 
 @bp.get("")
