@@ -17,12 +17,13 @@ Ou avec le script : `./setup.sh --run` (options : `--python PATH`, `--run`, `--h
 
 ## API
 
-| Méthode | Chemin | Description |
-|---|---|---|
-| GET | `/health` | état et version |
-| GET | `/tasks` | liste des tâches |
-| POST | `/tasks` | crée une tâche (`{"title": "..."}`), renvoie 201 |
-| PATCH | `/tasks/<id>/complete` | marque la tâche comme terminée |
+| Method | Path                   | Description                      |
+|--------|------------------------|----------------------------------|
+| GET    | `/health`              | status and version               |
+| GET    | `/tasks`               | list all tasks                   |
+| POST   | `/tasks`               | create a task (`{"title": ...}`) |
+| PATCH  | `/tasks/<id>/complete` | mark a task as done              |
+| DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
 
 ## Cibles du Makefile
 
