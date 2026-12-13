@@ -21,6 +21,8 @@ Ou avec le script : `./setup.sh --run` (options : `--python PATH`, `--run`, `--h
 |--------|------------------------|----------------------------------|
 | GET    | `/health`              | status and version               |
 | GET    | `/tasks`               | list all tasks                   |
+| GET    | `/tasks?done=true`     | list completed tasks             |
+| GET    | `/tasks?done=false`    | list pending tasks               |
 | POST   | `/tasks`               | create a task (`{"title": ...}`) |
 | PATCH  | `/tasks/<id>/complete` | mark a task as done              |
 | DELETE | `/tasks/<id>`          | delete a task (204, or 404)      |
