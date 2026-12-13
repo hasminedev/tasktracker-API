@@ -10,7 +10,18 @@ _ids = count(1)
 
 @bp.get("")
 def list_tasks():
-    return jsonify(list(_tasks.values()))
+    done = request.args.get("done")
+
+    if done is None:
+        return jsonify(list(_tasks.values()))
+
+    if done.lower() not in {"true", "false"}:
+        abort(400, description="done must be true or false")
+
+    status = done.lower() == "true"
+    filtered_tasks = [task for task in _tasks.values() if task["done"] == status]
+
+    return jsonify(filtered_tasks)
 
 
 @bp.post("")
