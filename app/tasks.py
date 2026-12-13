@@ -29,3 +29,11 @@ def complete_task(task_id: int):
     task = _tasks.get(task_id) or abort(404)
     task["done"] = True
     return jsonify(task)
+
+
+@bp.delete("/<int:task_id>")
+def delete_task(task_id: int):
+    task = _tasks.pop(task_id, None)
+    if task is None:
+        abort(404)
+    return "", 204
