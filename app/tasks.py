@@ -35,7 +35,14 @@ def list_tasks():
 
     return jsonify(filtered_tasks)
 
+@bp.get("/<int:task_id>")
+def get_task(task_id: int):
+    task = _tasks.get(task_id)
 
+    if task is None:
+        abort(404, description=f"task {task_id} not found")
+
+    return jsonify(task)
 @bp.post("")
 def create_task():
     payload = request.get_json(silent=True) or {}
