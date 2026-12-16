@@ -24,3 +24,10 @@ format:
 
 clean:    ## remove venv and caches
 	rm -rf .venv .pytest_cache .ruff_cache **/__pycache__
+
+.PHONY: build
+
+build: lint test
+	rm -rf dist build *.egg-info
+	$(PY) -m build --wheel
+	ls -l dist/
