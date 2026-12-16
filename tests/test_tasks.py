@@ -1,18 +1,3 @@
-import pytest
-
-from app import create_app
-from app.tasks import _tasks
-
-
-@pytest.fixture
-def client():
-    _tasks.clear()
-    app = create_app({"TESTING": True})
-    with app.test_client() as test_client:
-        yield test_client
-    _tasks.clear()
-
-
 def test_delete_existing_task(client):
     response = client.post("/tasks", json={"title": "Task to delete"})
     task_id = response.get_json()["id"]
@@ -41,3 +26,10 @@ def test_delete_task_twice_returns_404(client):
 
     assert first_delete.status_code == 204
     assert second_delete.status_code == 404
+
+
+def test_task_ids_restart_from_one(client):
+    response = client.post("/tasks", json={"title": "First task"})
+
+    assert response.status_code == 201
+    assert response.get_json()["id"] == 1
