@@ -16,6 +16,12 @@ include = ["app*"]
 [tool.coverage.run]
 branch = true
 source = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
 [tool.ruff]
 line-length = 88
 target-version = "py312"
