@@ -1,7 +1,8 @@
 """In-memory task store and REST endpoints (SQLite/PostgreSQL come in later TPs)."""
 
 from itertools import count
-from flask import Blueprint, jsonify, request, abort
+
+from flask import Blueprint, abort, jsonify, request
 
 bp = Blueprint("tasks", __name__, url_prefix="/tasks")
 _tasks: dict[int, dict] = {}
